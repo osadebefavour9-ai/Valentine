@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body { text-align: center; font-family: 'Arial', sans-serif; background-color: #ffe6e6; padding: 20px; overflow: hidden; }
+        h1 { color: #d63384; margin-top: 50px; }
+        .gif-container img { width: 200px; border-radius: 15px; margin-bottom: 20px; }
+        .btn-container { position: relative; height: 300px; width: 100%; }
+        button { padding: 15px 25px; font-size: 1.2rem; cursor: pointer; border-radius: 10px; border: none; touch-action: manipulation; }
+        #yesBtn { background-color: #ff4d4d; color: white; position: relative; z-index: 1; }
+        #noBtn { background-color: #808080; color: white; position: absolute; transition: 0.2s; z-index: 2; }
+    </style>
+</head>
+<body>
+
+    <div id="main-content">
+        <h1>Will you be my Valentine? ❤️</h1>
+        <div class="gif-container">
+            <img id="statusGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIycXh6OHJ4bm9oZzR4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JnBvcz1jJm92ZXJsaWRlPXRydWUmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PXM/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Cat">
+        </div>
+        
+        <div class="btn-container">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()" ontouchstart="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            // Keeps the button inside the visible screen area
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 100);
+            
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.body.innerHTML = `
+                <h1 style="margin-top:100px;">Yay! I knew you'd say yes! 🥰</h1>
+                <div class="gif-container">
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIycXh6OHJ4bm9oZzR4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JnBvcz1jJm92ZXJsaWRlPXRydWUmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PXM/v36O9LhD1qB52U7eRC/giphy.gif">
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
